@@ -438,6 +438,23 @@ at 2 ms steps. Explicit damping limit: 2 * kd * dt / I_pitch below about 0.7.
 src/lqr_on_legged.py is now a permanent check.
 Revisit trigger: the physics step or the leg inertia changes (RUN-1).
 
+### D32 Battery: 6S charged to 4.0 V per cell
+Status: Decided 2026-11-30
+Decision: the battery is a 6S LiPo charged to 4.0 V per cell, 24.0 V maximum.
+Battery randomization in the sim (D16) becomes 18 to 24 V, was 18 to 25.2 V.
+Reasons: both motor systems are rated 24 V: the AK40-10 (rated voltage 24 V,
+no published absolute maximum found) and the RMD-L-5010's MC-L-100-O driver
+(supply 12 to 24 V). A full 6S is 25.2 V. Charging to 4.0 V per cell stays in
+rating and keeps nearly all the speed the policies were trained with.
+Costs: about 10 to 15 percent of pack capacity. The charger must allow a
+custom 4.0 V per cell setting. Regenerative braking can lift the bus briefly,
+so the margin under 24 V is thin at full charge.
+Rejected: 5S (21 V full; leg motors about 37 rad/s at nominal, hurting R06,
+and the wheels fall below D22's 100 rad/s); 6S with a 24 V regulator for the
+wheels only (mass and heat, legs still over rating).
+Revisit trigger: CubeMars or MyActuator publish an absolute maximum above
+25.2 V, or bring up measures bus spikes near 24 V.
+
 ## Deferred to Phase 2 data (decide at Gate A)
 
 Exact wheel motor model and gear ratio; leg lengths; wheel size; battery capacity. Leg topology is decided in D20 and the leg actuator in D19.
